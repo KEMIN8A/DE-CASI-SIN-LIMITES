@@ -1,0 +1,45 @@
+
+name: DE CASI SIN LIMITES - Compilar APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Descomprimir proyecto
+        run: |
+          unzip -q DE_CASI_SIN_LIMITES_Android_port_alpha3.zip -d proyecto
+
+      - name: Compilar APK
+        run: |
+          cd proyecto/DE_CASI_SIN_LIMITES_Android_port
+          gradle --no-daemon assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DE-CASI-SIN-LIMITES-APK
+          path: proyecto/DE_CASI_SIN_LIMITES_Android_port/app/build/outputs/apk/debug/app-debug.apk
