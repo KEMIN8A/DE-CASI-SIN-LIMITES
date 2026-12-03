@@ -29,7 +29,7 @@ jobs:
 
       - name: Extraer proyecto
         run: |
-          unzip -q DE_CASI_SIN_LIMITES_Android_port_alpha3.zip -d extraido
+          unzip -q DE_CASI_SIN_LIMITES_Android_port_alpha4.zip -d extraido
           cp -R extraido/DE_CASI_SIN_LIMITES_Android_port/. .
       - name: Compilar APK
         run: gradle :app:assembleDebug
